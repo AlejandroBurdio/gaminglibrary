@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca de Juegos — Neón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0812;--surface:#141020;--surface2:#1b1530;--line:#2b2245;--text:#ece9fb;--muted:#8f88b5;--muted2:#5f5885;--cy:#3fe9ff;--mg:#ff3d8b;--done:#3fe9ff;--pending:#ff3d8b;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 600px at 80% -10%,rgba(255,61,139,.18),transparent 60%),radial-gradient(800px 600px at 10% 0%,rgba(63,233,255,.14),transparent 55%),var(--bg);color:var(--text);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;padding:0 clamp(16px,4vw,56px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{padding:clamp(38px,7vw,84px) 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:"Chakra Petch",monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cy);display:flex;align-items:center;gap:12px;margin-bottom:18px;text-shadow:0 0 12px rgba(63,233,255,.5)}
+.eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--cy),transparent)}
+h1{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(42px,9vw,100px);line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:#fff;text-shadow:0 0 18px rgba(255,61,139,.55),0 0 40px rgba(63,233,255,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(22px,5vw,56px);margin-top:32px}
+.stat .n{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(30px,4.5vw,46px);line-height:1;text-shadow:0 0 14px rgba(63,233,255,.35)}
+.stat .l{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.stat.done .n{color:var(--cy)}.stat.pending .n{color:var(--mg)}
+.controls{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:18px 0;margin-bottom:6px;background:linear-gradient(var(--bg) 74%,transparent)}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;background:var(--surface);border:1px solid var(--line);color:var(--text);font-family:"Space Mono",monospace;font-size:14px;padding:13px 16px 13px 42px;border-radius:11px}
+.search input::placeholder{color:var(--muted2)}
+.search input:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(63,233,255,.18),0 0 18px rgba(63,233,255,.25)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted2)}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:4px;gap:2px}
+.seg button{background:none;border:none;cursor:pointer;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--muted);padding:9px 16px;border-radius:8px;text-transform:uppercase}
+.seg button:hover{color:var(--text)}
+.seg button.active{background:linear-gradient(90deg,var(--mg),#ff6aa6);color:#fff;box-shadow:0 0 16px rgba(255,61,139,.5)}
+.shelf{margin:16px 0 10px;display:flex;align-items:baseline;gap:14px}
+.shelf h2{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.shelf .count{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted2)}
+.shelf .rule{flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(16px,2vw,26px);padding:6px 0 22px}
+.card{cursor:pointer;display:block;text-align:left;background:none;border:none;padding:0;color:inherit;font:inherit;transition:transform .22s}
+.cover{position:relative;aspect-ratio:2/3;border-radius:var(--radius);overflow:hidden;background:var(--surface2);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.5);transition:box-shadow .22s,border-color .22s}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.gen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:15px 13px}
+.gen .gt{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:19px;line-height:1.06;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);word-break:break-word}
+.gen .gm{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.badge{position:absolute;top:10px;left:10px;z-index:3;font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:5px 9px;border-radius:7px;background:rgba(10,8,18,.72);color:var(--cy);border:1px solid rgba(63,233,255,.35);backdrop-filter:blur(3px)}
+.badge.tag{color:var(--mg);border-color:rgba(255,61,139,.4)}
+.seal{position:absolute;right:-16px;bottom:4px;width:104px;height:auto;z-index:6;pointer-events:none;transform:rotate(-45deg);transform-origin:center;filter:drop-shadow(0 3px 7px rgba(0,0,0,.55))}
+.meta{padding:12px 3px 0}
+.meta .t{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:15px;line-height:1.2}
+.meta .plat{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-top:5px}
+.card:hover{transform:translateY(-6px)}
+.card:hover .cover{border-color:var(--cy);box-shadow:0 16px 34px rgba(0,0,0,.6),0 0 22px -2px rgba(63,233,255,.5),0 0 22px -2px rgba(255,61,139,.35)}
+.empty{color:var(--muted);font-family:"Space Mono",monospace;font-size:15px;padding:44px 0;text-align:center}
+.overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,4,10,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.sheet{position:relative;width:min(720px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,var(--surface),#0d0a16);border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,61,139,.08);transform:translateY(14px) scale(.98);transition:transform .28s;display:grid;grid-template-columns:236px 1fr}
+.overlay.open .sheet{transform:none}
+.sheet-cover{position:relative;border-radius:20px 0 0 20px;overflow:hidden;background:var(--surface2);min-height:340px}
+.sheet-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet-cover .gen{padding:22px 18px}.sheet-cover .gen .gt{font-size:26px}
+.sheet-cover .seal{width:150px;right:-24px;bottom:10px}
+.sheet-body{padding:30px 30px 34px}
+.k-status{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.k-status .kd{width:9px;height:9px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.sheet-body h3{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.04;text-transform:uppercase;margin:12px 0 14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pill{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.pill.tag{color:var(--mg);border-color:rgba(255,61,139,.4)}
+.pill.plat{color:var(--cy);border-color:rgba(63,233,255,.35)}
+.desc{font-size:15.5px;line-height:1.6;color:var(--text);opacity:.92;margin-bottom:22px}
+.notes{border-top:1px solid var(--line);padding-top:18px}
+.notes .nt{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
+.notes .np{color:var(--muted);font-size:14px;font-style:italic}
+.sheet-link{display:inline-block;margin-top:20px;font-family:"Space Mono",monospace;font-size:12px;color:var(--cy);text-decoration:none;border-bottom:1px solid rgba(63,233,255,.25);padding-bottom:2px}
+.sheet-link:hover{border-color:var(--cy);text-shadow:0 0 10px rgba(63,233,255,.5)}
+.close{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:10px;cursor:pointer;background:rgba(10,8,18,.6);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center}
+.close:hover{border-color:var(--mg)}
+@media (max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.controls{position:static}.sheet{grid-template-columns:1fr;max-height:92vh}.sheet-cover{border-radius:20px 20px 0 0;min-height:230px;aspect-ratio:16/10}.sheet-cover .seal{width:110px}.sheet-body{padding:24px 22px 28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Colección · 2026</div>
+    <h1>Biblioteca de Juegos</h1>
+    <div class="stats">
+      <div class="stat"><div class="n" id="s-total">0</div><div class="l">Total</div></div>
+      <div class="stat done"><div class="n" id="s-done">0</div><div class="l">Jugados</div></div>
+      <div class="stat pending"><div class="n" id="s-pending">0</div><div class="l">Pendientes</div></div>
+    </div>
+  </header>
+  <div class="controls">
+    <div class="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Buscar un juego..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="seg" id="seg">
+      <button data-f="all" class="active">Todos</button>
+      <button data-f="jugado">Jugados</button>
+      <button data-f="pendiente">Pendientes</button>
+    </div>
+  </div>
+  <main id="shelves"></main>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<script>
+const GAMES = [
+  // — Jugados —
+  { t:"Kingdom Come: Deliverance II", status:"jugado", appid:1771300, fav:"GOTY", note:'DLC "Monasterio"', desc:"RPG de acción en mundo abierto ambientado en la Bohemia medieval del siglo XV. Aventura épica, combate con espada y decisiones que pesan." },
+  { t:"Hytale", status:"jugado", cover:"https://static.tvtropes.org/pmwiki/pub/images/hytale_cover_8177e5e369.png", desc:"Sandbox RPG de fantasía por bloques de Hypixel Studios: exploración, minijuegos y creación con herramientas potentes. Salió en acceso anticipado en enero de 2026." },
+  { t:"The First Berserker: Khazan", status:"jugado", appid:2680010, plat:"PS5", desc:"Action RPG souls-like ambientado en el universo de Dungeon Fighter. Combate exigente y estética de anime oscuro." },
+  { t:"Ori and the Blind Forest", status:"jugado", appid:387290, desc:"Metroidvania de plataformas precioso y emotivo, con una banda sonora memorable y movimiento muy pulido." },
+  { t:"Minecraft", status:"jugado", cover:"https://www.minecraft.net/content/dam/minecraftnet/franchise/logos/minecraft-creeper-face.jpg", desc:"El sandbox de supervivencia y construcción por bloques. Explora, sobrevive a la noche y crea todo lo que imagines." },
+  { t:"Moonlighter", status:"jugado", appid:606150, desc:"Action RPG roguelite con un giro: de día llevas una tienda, de noche te adentras en mazmorras a por botín. De Digital Sun." },
+  { t:"Nioh 3", status:"jugado", appid:3681010, cover:"https://image.api.playstation.com/vulcan/ap/rnd/202509/0401/835b207c01d1b02c29229e73fba0da13b914148c8b8bd4ed.png", note:"Demo", desc:"Tercera entrega del action RPG samurái de Koei Tecmo, alternando estilos de samurái y ninja contra yokai. (Probaste la demo)." },
+  { t:"Nine Sols", status:"jugado", appid:1809540, note:"Probado", desc:"Metroidvania dibujado a mano con combate de parries al estilo Sekiro y una ambientación de fantasía oriental (taopunk)." },
+  { t:"Helldivers 2", status:"jugado", appid:553850, desc:"Shooter cooperativo en tercera persona: extiende la 'democracia gestionada' por la galaxia junto a otros tres soldados." },
+  { t:"Hades II", status:"jugado", appid:1145350, desc:"Secuela del aclamado roguelite de acción de Supergiant. Ahora encarnas a la Princesa del Inframundo contra el Titán del Tiempo." },
+  { t:"Slay the Spire 2", status:"jugado", appid:2868840, desc:"La esperada secuela del roguelike deckbuilder de referencia: construye tu mazo, sube la Torre y encadena combos demoledores." },
+  { t:"Crimson Desert", status:"jugado", appid:3321460, desc:"Action-adventure de mundo abierto de Pearl Abyss. Sigue a Kliff en su viaje por el continente de Pywel." },
+  { t:"Vampire Crawlers", status:"jugado", appid:3265700, cover:"https://store-images.s-microsoft.com/image/apps.58093.13753975954973331.f68a6dfe-1345-43d2-9cf7-a4facb1f9857.c7421d49-f1f3-4904-b01e-7a14e4c92e1a", desc:"Deckbuilder por turnos del universo de Vampire Survivors: combos que arrasan mazmorras con tu propia mano de cartas." },
+  { t:"Die in the Dungeon", status:"jugado", appid:2026820, desc:"Roguelike de mazmorras en el que no usas cartas, sino dados: combínalos en el tablero y potencia sus efectos con reliquias." },
+  { t:"Outer Wilds", status:"jugado", appid:753640, desc:"Aventura de exploración espacial atrapada en un bucle temporal de 22 minutos. Un misterio que se resuelve con conocimiento." },
+  { t:"Dave the Diver", status:"jugado", appid:1868140, fav:"GOTY", note:"DLC Ichiban", desc:"De día buceas y capturas peces en el Agujero Azul; de noche gestionas un restaurante de sushi. Adictivo y encantador." },
+  { t:"Death's Door", status:"jugado", appid:894020, fav:"GOTY", desc:"Action-adventure con un cuervo segador de almas, al estilo Zelda clásico con toque souls. De Acid Nerve." },
+  { t:"Dispatch", status:"jugado", appid:2592160, fav:"GOTY", desc:"Comedia de oficina con superhéroes donde tus decisiones importan: gestionas un equipo disfuncional de héroes. De ex-Telltale." },
+  { t:"Triangle Strategy", status:"jugado", appid:1850510, desc:"RPG táctico por turnos en HD-2D de Square Enix, con una historia política ramificada y múltiples finales." },
+
+  // — Pendientes —
+  { t:"Nioh 3", status:"pendiente", appid:3681010, cover:"https://image.api.playstation.com/vulcan/ap/rnd/202509/0401/835b207c01d1b02c29229e73fba0da13b914148c8b8bd4ed.png", desc:"Tercera entrega del action RPG samurái de Koei Tecmo. Combate de samurái y ninja contra yokai en un campo abierto." },
+  { t:"1348: Ex Voto", status:"pendiente", appid:1895900, cover:"https://image.api.playstation.com/vulcan/ap/rnd/202507/2809/0526ebbcaf4e9b6fb7056e9b8a3075fabdaa819fab5555e6.png", desc:"Aventura de acción cinemática en la Italia del siglo XIV. Encarnas a Aeta, caballero andante, en un viaje brutal." },
+  { t:"Moonlighter 2", status:"pendiente", appid:2350790, desc:"Secuela del action RPG de tienda y mazmorras. Más bóvedas, más botín y más gestión de tu comercio." },
+  { t:"Wuchang: Fallen Feathers", status:"pendiente", appid:2277560, desc:"Souls-like ambientado en la China de la dinastía Ming tardía, con una pirata amnésica y la enfermedad del 'Emplumado'." },
+  { t:"Stardew Valley", status:"pendiente", appid:413150, desc:"Simulador de granja y vida rural: cultiva, cría animales, pesca, socializa y restaura el valle. Un clásico atemporal." },
+  { t:"Rune Dice", status:"pendiente", appid:3542380, desc:"Deckbuilder táctico de dados con física: lánzalos para crear reacciones en cadena mágicas y sinergias con reliquias y runas." },
+  { t:"Split Fiction", status:"pendiente", appid:2001120, desc:"Aventura cooperativa de Hazelight (It Takes Two): dos escritoras atrapadas entre mundos de ciencia ficción y fantasía." },
+  { t:"Saros", status:"pendiente", cover:"https://image.api.playstation.com/vulcan/ap/rnd/202509/2318/78549217df5077bea107700e077d04be6a9a4b0dfbcd821a.png", plat:"PS5", desc:"Acción roguelite de ciencia ficción de Housemarque (Returnal). Bajo un eclipse, Arjun busca respuestas en el planeta cambiante de Carcosa." },
+  { t:"Dredge", status:"pendiente", appid:1562430, desc:"Aventura de pesca con una inquietante corriente lovecraftiana: vende tu captura, mejora tu barco y desentierra secretos." },
+  { t:"Hellblade: Senua's Sacrifice", status:"pendiente", appid:414340, desc:"Viaje oscuro y perturbador por la psicosis y la mitología nórdica. Una guerrera picta lucha por el alma de su amado." },
+  { t:"Senua's Saga: Hellblade II", status:"pendiente", appid:2461850, desc:"Secuela cinemática del viaje de Senua por una Islandia vikinga brutal, con una puesta en escena espectacular." },
+  { t:"Pragmata", status:"pendiente", appid:3357650, cover:"https://image.api.playstation.com/vulcan/ap/rnd/202511/2605/3d57b6ae9b22a4982f0272ef1c716ebbfee59b7ea1fe60af.png", desc:"Acción-aventura de ciencia ficción de Capcom en una estación lunar tomada por una IA rebelde. Hugh dispara; Diana hackea." },
+];
+
+const capsule = id => "https://cdn.cloudflare.steamstatic.com/steam/apps/" + id + "/library_600x900.jpg";
+const storeUrl = id => "https://store.steampowered.com/app/" + id + "/";
+
+function hue(str){ let h=0; for(const c of str) h=(h*31+c.charCodeAt(0))>>>0; return h%360; }
+function genGradient(str){ const a=hue(str), b=(a+42)%360; return "linear-gradient(150deg, hsl("+a+" 55% 32%), hsl("+b+" 48% 18%))"; }
+function coverSrc(g){ return g.cover ? g.cover : (g.appid ? capsule(g.appid) : null); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function polyPath(cx,cy,ro,ri,points){
+  let d=''; const n=points*2;
+  for(let i=0;i<n;i++){ const r=(i%2)?ri:ro, a=(Math.PI*i/points)-Math.PI/2;
+    d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1); }
+  return d+'Z';
+}
+/* Sello de "destacado". g.fav = true -> texto "GOTY"; g.fav = "PALABRA" -> texto propio */
+function sealHTML(g){
+  if(!g.fav) return '';
+  const label=(typeof g.fav==='string' ? g.fav : 'GOTY').toUpperCase();
+  const fs=Math.max(7, Math.min(15, 150/label.length));
+  return '<svg class="seal" viewBox="0 0 168 96" role="img" aria-label="Destacado: '+esc(label)+'">'
+    +'<defs>'
+    +'<linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe89a"/><stop offset=".48" stop-color="#f2b73f"/><stop offset="1" stop-color="#a9700f"/></linearGradient>'
+    +'<linearGradient id="sr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9cf68"/><stop offset="1" stop-color="#bd8018"/></linearGradient>'
+    +'</defs>'
+    +'<path d="M44 51 L2 51 L10 63 L2 75 L44 75 Z" fill="#9c6a10"/>'
+    +'<path d="M124 51 L166 51 L158 63 L166 75 L124 75 Z" fill="#9c6a10"/>'
+    +'<path d="'+polyPath(84,44,40,33,26)+'" fill="url(#sg)" stroke="#7d5209" stroke-width="1.2"/>'
+    +'<circle cx="84" cy="44" r="31" fill="#12151d"/>'
+    +'<circle cx="84" cy="44" r="31" fill="none" stroke="url(#sg)" stroke-width="2"/>'
+    +'<path d="'+polyPath(84,37,9,3.8,5)+'" fill="url(#sg)"/>'
+    +'<rect x="38" y="50" width="92" height="26" rx="2" fill="url(#sr)" stroke="#7d5209" stroke-width="1"/>'
+    +'<text x="84" y="67" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="'+fs.toFixed(1)+'" letter-spacing="1" fill="#2a1a00">'+esc(label)+'</text>'
+    +'</svg>';
+}
+
+function genBlock(g){
+  return '<div class="gen" style="background:'+genGradient(g.t)+'">'
+    + '<div class="gm">'+(g.status==="jugado"?"Jugado":"Pendiente")+'</div>'
+    + '<div class="gt">'+esc(g.t)+'</div></div>';
+}
+
+function cardEl(g, idx){
+  const el=document.createElement('button');
+  el.className='card'; el.type='button'; el.dataset.idx=idx;
+  const src=coverSrc(g);
+  const dotCls = g.status==='jugado' ? 'done' : 'pending';
+  const badge = g.note ? '<span class="badge tag">'+esc(g.note)+'</span>' : '';
+  const img = src ? '<img alt="'+esc(g.t)+'" loading="lazy" src="'+src+'" onerror="this.style.opacity=0;this.onerror=null;">' : '';
+  el.innerHTML =
+    '<div class="cover">'+badge+'<span class="dot '+dotCls+'"></span>'+genBlock(g)+img+sealHTML(g)+'</div>'
+    + '<div class="meta"><div class="t">'+esc(g.t)+'</div>'+(g.plat?'<div class="plat">'+esc(g.plat)+'</div>':'')+'</div>';
+  el.addEventListener('click', ()=>openSheet(g));
+  return el;
+}
+
+/* ---- Ficha ---- */
+const overlay=document.getElementById('overlay');
+const sheet=document.getElementById('sheet');
+
+function openSheet(g){
+  const src=coverSrc(g);
+  const dotColor = g.status==='jugado' ? 'var(--done)' : 'var(--pending)';
+  const statusTxt = g.status==='jugado' ? 'Jugado' : 'Pendiente';
+  const img = src ? '<img alt="'+esc(g.t)+'" src="'+src+'" onerror="this.style.opacity=0;this.onerror=null;">' : '';
+  const pills = [];
+  if(g.plat) pills.push('<span class="pill plat">'+esc(g.plat)+'</span>');
+  else pills.push('<span class="pill plat">PC</span>');
+  if(g.note) pills.push('<span class="pill tag">'+esc(g.note)+'</span>');
+  const link = g.appid ? '<a class="sheet-link" href="'+storeUrl(g.appid)+'" target="_blank" rel="noopener">Ver en Steam &#8599;</a>' : '';
+  sheet.innerHTML =
+    '<button class="close" id="closeBtn" aria-label="Cerrar">'
+      +'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
+    +'<div class="sheet-cover">'+genBlock(g)+img+sealHTML(g)+'</div>'
+    +'<div class="sheet-body">'
+      +'<div class="k-status"><span class="kd" style="background:'+dotColor+'"></span>'+statusTxt+'</div>'
+      +'<h3>'+esc(g.t)+'</h3>'
+      +'<div class="pills">'+pills.join('')+'</div>'
+      +(g.desc?'<p class="desc">'+esc(g.desc)+'</p>':'')
+      +'<div class="notes"><div class="nt">Mis notas</div><div class="np">Aún no has añadido notas para este juego.</div></div>'
+      +link
+    +'</div>';
+  document.getElementById('closeBtn').addEventListener('click', closeSheet);
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+overlay.addEventListener('click', e=>{ if(e.target===overlay) closeSheet(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+
+/* ---- Render ---- */
+const shelves=document.getElementById('shelves');
+let curFilter='all', curQuery='';
+
+function render(){
+  shelves.innerHTML='';
+  const q=curQuery.trim().toLowerCase();
+  const match=g=>(curFilter==='all'||g.status===curFilter) &&
+                 (!q || g.t.toLowerCase().includes(q) || (g.note&&g.note.toLowerCase().includes(q)) || (g.desc&&g.desc.toLowerCase().includes(q)));
+  const sections=[{key:'jugado',title:'Jugados'},{key:'pendiente',title:'Pendientes'}];
+  let shown=0;
+  for(const s of sections){
+    if(curFilter!=='all' && curFilter!==s.key) continue;
+    const list=GAMES.map((g,i)=>({g,i})).filter(o=>o.g.status===s.key && match(o.g));
+    if(!list.length) continue;
+    shown+=list.length;
+    const head=document.createElement('div');
+    head.className='shelf';
+    head.innerHTML='<h2>'+s.title+'</h2><span class="count">'+list.length+'</span><span class="rule"></span>';
+    shelves.appendChild(head);
+    const grid=document.createElement('div');
+    grid.className='grid';
+    list.forEach(o=>grid.appendChild(cardEl(o.g,o.i)));
+    shelves.appendChild(grid);
+  }
+  if(!shown) shelves.innerHTML='<p class="empty">Sin resultados para "'+esc(curQuery)+'".</p>';
+}
+
+document.getElementById('s-total').textContent=GAMES.length;
+document.getElementById('s-done').textContent=GAMES.filter(g=>g.status==='jugado').length;
+document.getElementById('s-pending').textContent=GAMES.filter(g=>g.status==='pendiente').length;
+
+document.getElementById('q').addEventListener('input',e=>{curQuery=e.target.value;render();});
+document.getElementById('seg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  [...e.currentTarget.children].forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); curFilter=b.dataset.f; render();
+});
+
+render();
+</script>
+</body>
+</html>
