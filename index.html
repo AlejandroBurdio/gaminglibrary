@@ -32,7 +32,7 @@ h1{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(42px,9v
 .shelf h2{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
 .shelf .count{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted2)}
 .shelf .rule{flex:1;height:1px;background:var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(16px,2vw,26px);padding:6px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-items:start;gap:clamp(16px,2vw,26px);padding:6px 0 22px}
 .card{cursor:pointer;display:block;text-align:left;background:none;border:none;padding:0;color:inherit;font:inherit;transition:transform .22s}
 .cover{position:relative;aspect-ratio:2/3;border-radius:var(--radius);overflow:hidden;background:var(--surface2);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.5);transition:box-shadow .22s,border-color .22s}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
@@ -43,14 +43,13 @@ h1{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(42px,9v
 .badge.tag{color:var(--mg);border-color:rgba(255,61,139,.4)}
 .seal{position:absolute;right:-16px;bottom:4px;width:104px;height:auto;z-index:6;pointer-events:none;transform:rotate(-45deg);transform-origin:center;filter:drop-shadow(0 3px 7px rgba(0,0,0,.55))}
 .meta{padding:12px 3px 0}
-.meta .t{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:15px;line-height:1.2}
-.meta .plat{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-top:5px}
+.meta .t{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:15px;line-height:1.2;min-height:calc(1.2em * 2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card:hover{transform:translateY(-6px)}
 .card:hover .cover{border-color:var(--cy);box-shadow:0 16px 34px rgba(0,0,0,.6),0 0 22px -2px rgba(63,233,255,.5),0 0 22px -2px rgba(255,61,139,.35)}
 .empty{color:var(--muted);font-family:"Space Mono",monospace;font-size:15px;padding:44px 0;text-align:center}
 .overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,4,10,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.open{opacity:1;pointer-events:auto}
-.sheet{position:relative;width:min(720px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,var(--surface),#0d0a16);border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,61,139,.08);transform:translateY(14px) scale(.98);transition:transform .28s;display:grid;grid-template-columns:236px 1fr}
+.sheet{position:relative;width:min(760px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,var(--surface),#0d0a16);border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,61,139,.08);transform:translateY(14px) scale(.98);transition:transform .28s;display:grid;grid-template-columns:236px 1fr}
 .overlay.open .sheet{transform:none}
 .sheet-cover{position:relative;border-radius:20px 0 0 20px;overflow:hidden;background:var(--surface2);min-height:340px}
 .sheet-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -59,7 +58,9 @@ h1{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(42px,9v
 .sheet-body{padding:30px 30px 34px}
 .k-status{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
 .k-status .kd{width:9px;height:9px;border-radius:50%;box-shadow:0 0 10px currentColor}
-.sheet-body h3{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.04;text-transform:uppercase;margin:12px 0 14px}
+.sheet-body h3{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(24px,3.1vw,34px);line-height:1.08;text-transform:uppercase;margin:0;flex:1;min-width:0}
+.title-row{display:flex;align-items:center;gap:22px;margin:14px 0 16px}
+.rating{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:26px;line-height:1;padding:12px 20px;border-radius:14px;flex-shrink:0;text-shadow:0 1px 4px rgba(0,0,0,.4);letter-spacing:.01em}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .pill{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
 .pill.tag{color:var(--mg);border-color:rgba(255,61,139,.4)}
@@ -68,11 +69,12 @@ h1{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(42px,9v
 .notes{border-top:1px solid var(--line);padding-top:18px}
 .notes .nt{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
 .notes .np{color:var(--muted);font-size:14px;font-style:italic}
+.notes .np.filled{color:var(--text);opacity:.92;font-style:normal;font-size:14.5px;line-height:1.6}
 .sheet-link{display:inline-block;margin-top:20px;font-family:"Space Mono",monospace;font-size:12px;color:var(--cy);text-decoration:none;border-bottom:1px solid rgba(63,233,255,.25);padding-bottom:2px}
 .sheet-link:hover{border-color:var(--cy);text-shadow:0 0 10px rgba(63,233,255,.5)}
 .close{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:10px;cursor:pointer;background:rgba(10,8,18,.6);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center}
 .close:hover{border-color:var(--mg)}
-@media (max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.controls{position:static}.sheet{grid-template-columns:1fr;max-height:92vh}.sheet-cover{border-radius:20px 20px 0 0;min-height:230px;aspect-ratio:16/10}.sheet-cover .seal{width:110px}.sheet-body{padding:24px 22px 28px}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.controls{position:static}.sheet{grid-template-columns:1fr;max-height:92vh}.sheet-cover{border-radius:20px 20px 0 0;min-height:230px;aspect-ratio:16/10}.sheet-cover .seal{width:110px}.sheet-body{padding:24px 22px 28px}.title-row{gap:12px}.rating{font-size:20px;padding:9px 14px;border-radius:11px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -104,25 +106,27 @@ h1{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(42px,9v
 <script>
 const GAMES = [
   // — Jugados —
-  { t:"Kingdom Come: Deliverance II", status:"jugado", appid:1771300, fav:"GOTY", note:'DLC "Monasterio"', desc:"RPG de acción en mundo abierto ambientado en la Bohemia medieval del siglo XV. Aventura épica, combate con espada y decisiones que pesan." },
-  { t:"Hytale", status:"jugado", cover:"https://static.tvtropes.org/pmwiki/pub/images/hytale_cover_8177e5e369.png", desc:"Sandbox RPG de fantasía por bloques de Hypixel Studios: exploración, minijuegos y creación con herramientas potentes. Salió en acceso anticipado en enero de 2026." },
-  { t:"The First Berserker: Khazan", status:"jugado", appid:2680010, plat:"PS5", desc:"Action RPG souls-like ambientado en el universo de Dungeon Fighter. Combate exigente y estética de anime oscuro." },
-  { t:"Ori and the Blind Forest", status:"jugado", appid:387290, desc:"Metroidvania de plataformas precioso y emotivo, con una banda sonora memorable y movimiento muy pulido." },
-  { t:"Minecraft", status:"jugado", cover:"https://www.minecraft.net/content/dam/minecraftnet/franchise/logos/minecraft-creeper-face.jpg", desc:"El sandbox de supervivencia y construcción por bloques. Explora, sobrevive a la noche y crea todo lo que imagines." },
-  { t:"Moonlighter", status:"jugado", appid:606150, desc:"Action RPG roguelite con un giro: de día llevas una tienda, de noche te adentras en mazmorras a por botín. De Digital Sun." },
-  { t:"Nioh 3", status:"jugado", appid:3681010, cover:"https://image.api.playstation.com/vulcan/ap/rnd/202509/0401/835b207c01d1b02c29229e73fba0da13b914148c8b8bd4ed.png", note:"Demo", desc:"Tercera entrega del action RPG samurái de Koei Tecmo, alternando estilos de samurái y ninja contra yokai. (Probaste la demo)." },
-  { t:"Nine Sols", status:"jugado", appid:1809540, note:"Probado", desc:"Metroidvania dibujado a mano con combate de parries al estilo Sekiro y una ambientación de fantasía oriental (taopunk)." },
-  { t:"Helldivers 2", status:"jugado", appid:553850, desc:"Shooter cooperativo en tercera persona: extiende la 'democracia gestionada' por la galaxia junto a otros tres soldados." },
-  { t:"Hades II", status:"jugado", appid:1145350, desc:"Secuela del aclamado roguelite de acción de Supergiant. Ahora encarnas a la Princesa del Inframundo contra el Titán del Tiempo." },
-  { t:"Slay the Spire 2", status:"jugado", appid:2868840, desc:"La esperada secuela del roguelike deckbuilder de referencia: construye tu mazo, sube la Torre y encadena combos demoledores." },
-  { t:"Crimson Desert", status:"jugado", appid:3321460, desc:"Action-adventure de mundo abierto de Pearl Abyss. Sigue a Kliff en su viaje por el continente de Pywel." },
-  { t:"Vampire Crawlers", status:"jugado", appid:3265700, cover:"https://store-images.s-microsoft.com/image/apps.58093.13753975954973331.f68a6dfe-1345-43d2-9cf7-a4facb1f9857.c7421d49-f1f3-4904-b01e-7a14e4c92e1a", desc:"Deckbuilder por turnos del universo de Vampire Survivors: combos que arrasan mazmorras con tu propia mano de cartas." },
-  { t:"Die in the Dungeon", status:"jugado", appid:2026820, desc:"Roguelike de mazmorras en el que no usas cartas, sino dados: combínalos en el tablero y potencia sus efectos con reliquias." },
-  { t:"Outer Wilds", status:"jugado", appid:753640, desc:"Aventura de exploración espacial atrapada en un bucle temporal de 22 minutos. Un misterio que se resuelve con conocimiento." },
-  { t:"Dave the Diver", status:"jugado", appid:1868140, fav:"GOTY", note:"DLC Ichiban", desc:"De día buceas y capturas peces en el Agujero Azul; de noche gestionas un restaurante de sushi. Adictivo y encantador." },
-  { t:"Death's Door", status:"jugado", appid:894020, fav:"GOTY", desc:"Action-adventure con un cuervo segador de almas, al estilo Zelda clásico con toque souls. De Acid Nerve." },
-  { t:"Dispatch", status:"jugado", appid:2592160, fav:"GOTY", desc:"Comedia de oficina con superhéroes donde tus decisiones importan: gestionas un equipo disfuncional de héroes. De ex-Telltale." },
-  { t:"Triangle Strategy", status:"jugado", appid:1850510, desc:"RPG táctico por turnos en HD-2D de Square Enix, con una historia política ramificada y múltiples finales." },
+  { t:"Kingdom Come: Deliverance II", status:"jugado", appid:1771300, fav:"GOTY", note:'DLC "Monasterio"', desc:"RPG de acción en mundo abierto ambientado en la Bohemia medieval del siglo XV. Aventura épica, combate con espada y decisiones que pesan.", rating:8, review:"Muy buen DLC." },
+  { t:"Hytale", status:"jugado", cover:"https://static.tvtropes.org/pmwiki/pub/images/hytale_cover_8177e5e369.png", desc:"Sandbox RPG de fantasía por bloques de Hypixel Studios: exploración, minijuegos y creación con herramientas potentes. Salió en acceso anticipado en enero de 2026.", rating:8, review:"Me gustó mucho, esperando que saquen la 1.0." },
+  { t:"The First Berserker: Khazan", status:"jugado", appid:2680010, plat:"PS5", desc:"Action RPG souls-like ambientado en el universo de Dungeon Fighter. Combate exigente y estética de anime oscuro.", rating:8, review:"Para no ser un souls puro, me lo platineé bien agusto, la verdad que muy recomendable." },
+  { t:"Ori and the Blind Forest", status:"jugado", appid:387290, desc:"Metroidvania de plataformas precioso y emotivo, con una banda sonora memorable y movimiento muy pulido.", rating:6.5, review:"No estuvo mal pero me esperaba más la verdad, se me hizo un poco sin más." },
+  { t:"Minecraft", status:"jugado", cover:"https://www.minecraft.net/content/dam/minecraftnet/franchise/logos/minecraft-creeper-face.jpg", desc:"El sandbox de supervivencia y construcción por bloques. Explora, sobrevive a la noche y crea todo lo que imagines.", rating:2, review:"Feo, aburrido y feo." },
+  { t:"Moonlighter", status:"jugado", appid:606150, desc:"Action RPG roguelite con un giro: de día llevas una tienda, de noche te adentras en mazmorras a por botín. De Digital Sun.", rating:8.5, review:"Juegazo, con ganas de que saquen el 2, y muy disfrutón." },
+  { t:"Nine Sols", status:"jugado", appid:1809540, note:"Probado", desc:"Metroidvania dibujado a mano con combate de parries al estilo Sekiro y una ambientación de fantasía oriental (taopunk).", rating:3, review:"No me terminó los parrys/dodges..." },
+  { t:"Helldivers 2", status:"jugado", appid:553850, fav:"GOTY", desc:"Shooter cooperativo en tercera persona: extiende la 'democracia gestionada' por la galaxia junto a otros tres soldados.", rating:10, review:"Juegazo la verdad, poco que decir." },
+  { t:"Hades II", status:"jugado", appid:1145350, desc:"Secuela del aclamado roguelite de acción de Supergiant. Ahora encarnas a la Princesa del Inframundo contra el Titán del Tiempo.", rating:7.5, review:"Muy bueno, como el 1 pero mejor y más cosas, poco que decir." },
+  { t:"Slay the Spire 2", status:"jugado", appid:2868840, desc:"La esperada secuela del roguelike deckbuilder de referencia: construye tu mazo, sube la Torre y encadena combos demoledores.", rating:9, review:"Juegazo, le he echado más de 200h en early access." },
+  { t:"Crimson Desert", status:"jugado", appid:3321460, desc:"Action-adventure de mundo abierto de Pearl Abyss. Sigue a Kliff en su viaje por el continente de Pywel.", rating:7, review:"Le eché más de 100h pero demasiado para lo que te aporta. Lo disfruté pero meh." },
+  { t:"Vampire Crawlers", status:"jugado", appid:3265700, cover:"https://store-images.s-microsoft.com/image/apps.58093.13753975954973331.f68a6dfe-1345-43d2-9cf7-a4facb1f9857.c7421d49-f1f3-4904-b01e-7a14e4c92e1a", desc:"Deckbuilder por turnos del universo de Vampire Survivors: combos que arrasan mazmorras con tu propia mano de cartas.", rating:8.5, review:"Feo como el solo pero me lo pasé en 2 días y me lo gocé bien agusto." },
+  { t:"Die in the Dungeon", status:"jugado", appid:2026820, desc:"Roguelike de mazmorras en el que no usas cartas, sino dados: combínalos en el tablero y potencia sus efectos con reliquias.", rating:7.5, review:"Me gustó mucho el estilo artístico y la idea que traía, pero no incentiva a hacer más runs, son muy iguales por el tema de enemigos." },
+  { t:"Outer Wilds", status:"jugado", appid:753640, fav:"GOTY", desc:"Aventura de exploración espacial atrapada en un bucle temporal de 22 minutos. Un misterio que se resuelve con conocimiento.", rating:9.5, review:"Una experiencia diferente, poder ir avanzando en la historia solo por conocimiento es una pasada." },
+  { t:"Dave the Diver", status:"jugado", appid:1868140, fav:"GOTY", note:"DLC Ichiban", desc:"De día buceas y capturas peces en el Agujero Azul; de noche gestionas un restaurante de sushi. Adictivo y encantador.", rating:9, review:"Pensaba que era más roguelike pero me gustó mucho la temática de comedia y personajes que lleva y TODO el contenido diferente que tiene, minijuegos etc." },
+  { t:"Death's Door", status:"jugado", appid:894020, fav:"GOTY", desc:"Action-adventure con un cuervo segador de almas, al estilo Zelda clásico con toque souls. De Acid Nerve.", rating:9.5, review:"Me gustó muchísimo: los personajes, ese toque de humor, el sistema de progresión, los enemigos, la dificultad." },
+  { t:"Dispatch", status:"jugado", appid:2592160, fav:"GOTY", desc:"Comedia de oficina con superhéroes donde tus decisiones importan: gestionas un equipo disfuncional de héroes. De ex-Telltale.", rating:10, review:"Juegazo de época, peli-juego pero con un doblaje, una historia y unos personajes de 10." },
+  { t:"Triangle Strategy", status:"jugado", appid:1850510, desc:"RPG táctico por turnos en HD-2D de Square Enix, con una historia política ramificada y múltiples finales.", rating:8, review:"JRPG estratégico típico japonés, pero para ser mi primero así, me encantó. La historia no está mal, pero decidir por democracia y que tenga un lado u otro está genial." },
+  { t:"Skills & Raids", status:"jugado", appid:4401370, cover:"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4401370/3fab1d45c3487f1c33777807437ed8e82b404b75/header.jpg", desc:"RPG de extracción en grupo con combate en tiempo real centrado en habilidades. Gestiona tiempos de recarga, saquea recursos y fabrica equipo con tu trío de héroes animales.", rating:6, review:"Sin más, se valora que lo haya hecho solo una persona, pero una vez que haces unos combates pierde toda la gracia. No me he pasado el boss porque se ve bastante imposible y paso de farmear porque sí." },
+  { t:"As We Descend", status:"jugado", appid:1769830, fav:"GOTY", desc:"Constructor de mazos roguelike de estrategia en una distopía postapocalíptica. Recluta escuadrones y mejora tus cartas para sobrevivir tanto al combate como a la política feudal de la última ciudad.", rating:10, review:"Juegazo, es un Slay the Spire vitaminado, mucho más completo y profundo. Goty." },
+  { t:"Darkest Dungeon II", status:"jugado", appid:1940340, desc:"Roguelike de gestión del estrés con combate por turnos: guía a un grupo de héroes traumatizados en un viaje en carruaje hacia la Montaña, enfrentando horrores lovecraftianos.", rating:3.5, review:"No me está convenciendo mucho, he hecho una run y no me está terminando, muy largo para lo que es. Tendré que echar alguna más." },
 
   // — Pendientes —
   { t:"Nioh 3", status:"pendiente", appid:3681010, cover:"https://image.api.playstation.com/vulcan/ap/rnd/202509/0401/835b207c01d1b02c29229e73fba0da13b914148c8b8bd4ed.png", desc:"Tercera entrega del action RPG samurái de Koei Tecmo. Combate de samurái y ninja contra yokai en un campo abierto." },
@@ -137,6 +141,10 @@ const GAMES = [
   { t:"Hellblade: Senua's Sacrifice", status:"pendiente", appid:414340, desc:"Viaje oscuro y perturbador por la psicosis y la mitología nórdica. Una guerrera picta lucha por el alma de su amado." },
   { t:"Senua's Saga: Hellblade II", status:"pendiente", appid:2461850, desc:"Secuela cinemática del viaje de Senua por una Islandia vikinga brutal, con una puesta en escena espectacular." },
   { t:"Pragmata", status:"pendiente", appid:3357650, cover:"https://image.api.playstation.com/vulcan/ap/rnd/202511/2605/3d57b6ae9b22a4982f0272ef1c716ebbfee59b7ea1fe60af.png", desc:"Acción-aventura de ciencia ficción de Capcom en una estación lunar tomada por una IA rebelde. Hugh dispara; Diana hackea." },
+  { t:"Darkest Dungeon", status:"pendiente", appid:262060, desc:"El roguelike original de gestión del estrés: lidera grupos de aventureros hacia mazmorras góticas donde la mente pesa tanto como la espada." },
+  { t:"Shin Megami Tensei V: Vengeance", status:"pendiente", appid:1875830, desc:"RPG por turnos de Atlus en un Tokio devastado convertido en el reino demoníaco de Da'at. Negocia con demonios, fusiónalos y decide el destino del mundo." },
+  { t:"Tails of Iron 2: Whiskers of Winter", status:"pendiente", appid:2473480, desc:"Secuela del souls-like de ratas dibujado a mano. Como Arlo, recorre un reino nevado luchando contra bestias gigantes y el clan de murciélagos Alas Negras." },
+  { t:"Call of the Elder Gods", status:"pendiente", appid:2174380, desc:"Aventura narrativa de puzles con terror lovecraftiano, secuela de Call of the Sea. Alterna entre dos protagonistas para desentrañar un misterio que juega con el espacio y el tiempo." },
 ];
 
 const capsule = id => "https://cdn.cloudflare.steamstatic.com/steam/apps/" + id + "/library_600x900.jpg";
@@ -188,9 +196,15 @@ function cardEl(g, idx){
   const img = src ? '<img alt="'+esc(g.t)+'" loading="lazy" src="'+src+'" onerror="this.style.opacity=0;this.onerror=null;">' : '';
   el.innerHTML =
     '<div class="cover">'+badge+'<span class="dot '+dotCls+'"></span>'+genBlock(g)+img+sealHTML(g)+'</div>'
-    + '<div class="meta"><div class="t">'+esc(g.t)+'</div>'+(g.plat?'<div class="plat">'+esc(g.plat)+'</div>':'')+'</div>';
+    + '<div class="meta"><div class="t">'+esc(g.t)+'</div></div>';
   el.addEventListener('click', ()=>openSheet(g));
   return el;
+}
+
+function ratingColor(n){
+  if(n>=8) return ['#123028','var(--done)','rgba(63,233,255,.55)'];
+  if(n>=5) return ['#2e2308','#ffc34d','rgba(255,195,77,.5)'];
+  return ['#2e1020','var(--mg)','rgba(255,61,139,.55)'];
 }
 
 /* ---- Ficha ---- */
@@ -207,16 +221,27 @@ function openSheet(g){
   else pills.push('<span class="pill plat">PC</span>');
   if(g.note) pills.push('<span class="pill tag">'+esc(g.note)+'</span>');
   const link = g.appid ? '<a class="sheet-link" href="'+storeUrl(g.appid)+'" target="_blank" rel="noopener">Ver en Steam &#8599;</a>' : '';
+  let rating = '';
+  if(typeof g.rating === 'number'){
+    const [bg,fg,glow] = ratingColor(g.rating);
+    rating = '<span class="rating" style="background:'+bg+';color:'+fg+';box-shadow:0 0 14px '+glow+',inset 0 0 0 1px '+glow+'">'+g.rating+'</span>';
+  }
+  let notes = '';
+  if(g.status==='jugado'){
+    notes = g.review
+      ? '<div class="notes"><div class="nt">Mis notas</div><div class="np filled">'+esc(g.review)+'</div></div>'
+      : '<div class="notes"><div class="nt">Mis notas</div><div class="np">Aún no has añadido notas para este juego.</div></div>';
+  }
   sheet.innerHTML =
     '<button class="close" id="closeBtn" aria-label="Cerrar">'
       +'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
     +'<div class="sheet-cover">'+genBlock(g)+img+sealHTML(g)+'</div>'
     +'<div class="sheet-body">'
       +'<div class="k-status"><span class="kd" style="background:'+dotColor+'"></span>'+statusTxt+'</div>'
-      +'<h3>'+esc(g.t)+'</h3>'
+      +'<div class="title-row"><h3>'+esc(g.t)+'</h3>'+rating+'</div>'
       +'<div class="pills">'+pills.join('')+'</div>'
       +(g.desc?'<p class="desc">'+esc(g.desc)+'</p>':'')
-      +'<div class="notes"><div class="nt">Mis notas</div><div class="np">Aún no has añadido notas para este juego.</div></div>'
+      +notes
       +link
     +'</div>';
   document.getElementById('closeBtn').addEventListener('click', closeSheet);
